@@ -47,7 +47,7 @@ Produces this JSON object:
 * Then, we position the cursor on the start of the next field, and move back to the first line with `-m 'wkk'`, followed by a call to `-n` to split to a new field group.
 * We then make another repeat command `-r 4 2` which repeats this entire sequence, including the previous repeat command.
 
-Because calls to `-r` can be nested in this way, you can compose compact, layered field extraction logic without duplicating motion commands.
+Because calls to `-r` can be nested in this way, you can compose compact, two-dimensional field extraction logic without duplicating motion commands.
 
 ## Naming Fields
 
