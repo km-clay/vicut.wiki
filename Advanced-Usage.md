@@ -19,7 +19,7 @@ echo -e "foo bar biz\nbiz foo bar\nbar biz foo" | vicut --json \
     -r 2 2 \
     -m 'wkk' \
     -n \
-    -r 4 2 
+    -r 5 2 
 ```
 Produces this JSON object:
 ```json
