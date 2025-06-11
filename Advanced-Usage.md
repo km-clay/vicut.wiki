@@ -1,6 +1,6 @@
 `vicut` is a tool with many possible advanced uses. The four command flags available can be combined in very creative ways.
 
-## 🌀 Nested Repeats
+# 🌀 Nested Repeats
 
 Let's take this contrived input:
 ```
@@ -49,7 +49,7 @@ Produces this JSON object:
 
 Because calls to `-r` can be nested in this way, you can compose compact, two-dimensional field extraction logic without duplicating motion commands.
 
-## 🏷️ Naming Fields
+# 🏷️ Naming Fields
 
 Fields extracted using `-c` can be given names. If using the --json option to format the output as a JSON object, the names given to each field will be used as the key for that field, instead of the default `field_1`, `field_2`, etc.
 
@@ -78,7 +78,7 @@ Which will produce the following JSON object:
 ]
 ```
 
-## 🧹 Editing the Input
+# 🧹 Editing the Input
 
 In `vicut`, you're not limited to motion commands — you can also run **editing commands** just like in Vim. This can be especially useful for cleaning up noisy input by deleting unwanted text before capturing fields.
 
