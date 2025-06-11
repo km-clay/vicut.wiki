@@ -1,7 +1,7 @@
 
 Below are some example use-cases for `vicut` along with comparisons to standard field extraction tools.
 
-## Exhibit A: `speedtest-cli --list`
+## 📡 Exhibit A: `speedtest-cli --list`
 
 Running `speedtest-cli --list` will show a list of servers that the program can use to run a speed test. The output of `speedtest-cli --list` is very readable for humans, but non-trivial for machines due to the inconsistent use of spaces.
 ```
@@ -17,7 +17,7 @@ Running `speedtest-cli --list` will show a list of servers that the program can 
 80001) NovaFiber (Seattle, WA, United States) [643.89 km]
 ```
 
-### Tool Comparison
+### 📊 Tool Comparison
 
 #### `cut`
 Immediately fails due to the presence of spaces within fields like the city name and distance. 
@@ -63,7 +63,7 @@ This showcases the use of **visual mode and text objects** for precise field ext
   
 This allows for fine-grained control over field boundaries: you can enter visual mode, position the end of the selection, and then use the `o` motion to jump back and refine the start of the selection. This mirrors how Vim itself allows back-and-forth selection editing and makes `vicut` unusually expressive for semi-structured text.
 
-## Exhibit B: `nmcli dev`
+## 🌐 Exhibit B: `nmcli dev`
 Running `nmcli dev` lists all of your network devices, their types, states, and the names of their connections. Once again this output is very readable for humans, but is tricky for machines to handle due to the inconsistent use of spaces.
 
 ```
@@ -74,7 +74,7 @@ lo              loopback  connected (externally)  lo
 p2p-dev-wlp9s0  wifi-p2p  disconnected            --
 ```
 
-### Tool Comparison
+### 📊 Tool Comparison
 
 #### `cut`
 Once again, fails immediately due to inconsistent use of field separators in the input.
