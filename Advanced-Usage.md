@@ -49,7 +49,7 @@ Produces this JSON object:
 
 Because calls to `-r` can be nested in this way, you can compose compact, two-dimensional field extraction logic without duplicating motion commands.
 
-## Naming Fields
+## 🏷️ Naming Fields
 
 Fields extracted using `-c` can be given names. If using the --json option to format the output as a JSON object, the names given to each field will be used as the key for that field, instead of the default `field_1`, `field_2`, etc.
 
@@ -107,11 +107,11 @@ which will produce this JSON object:
     - `e` Moves to the end of `useful_data2`
 * This results in only capturing the data you need in this particular field, while ignoring any unwanted text.
 
-# Switching Modes
+# 🎛️ Switching Modes
 
 The internal editor currently supports Insert mode, Replace mode, Visual mode, and Normal mode. More will be added as development continues.
 
-## Insert Mode
+## ✍️ Insert Mode
 
 Insert mode can be used to dynamically inject arbitrary text into the output. Take this input for example:
 ```
@@ -134,7 +134,7 @@ Field 1: some_stuff -- Field 2: some_stuff -- Field 3: some_stuff
 
 Note the use of `<esc>` here, to exit insert mode. Common keys and sequences like `escape`, `enter`, and `Ctrl+W` have aliases like `<esc>`, `<enter>`, and `<c-w>` respectively, which map to their corresponding escape sequences internally. More info on this can be found in ALIASES.md
 
-## Visual Mode
+## 👁️ Visual Mode
 
 Visual mode can be used for more fine grained control over where a field starts and ends. When the program finishes executing a `-c` command, if the internal editor is in Visual mode, it will use the selected range rather than the span of the cursor's motion.
 
