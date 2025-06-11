@@ -1,6 +1,15 @@
 Welcome to the vicut wiki!
 
 Table of contents:
+- [🛠️ Basic Usage](https://github.com/km-clay/vicut/wiki/Basic-Usage)
+    - [🪓 Field Extraction](https://github.com/km-clay/vicut/wiki/Basic-Usage#-field-extraction)
+    - [🎛 Cursor Movement without Capture](https://github.com/km-clay/vicut/wiki/Basic-Usage#-cursor-movement-without-capture)
+    - [🎯 Multiple Captures](https://github.com/km-clay/vicut/wiki/Basic-Usage#-multiple-captures)
+    - [🔁 Repeats](https://github.com/km-clay/vicut/wiki/Basic-Usage#-repeats)
+    - [🧹 Trimming Fields](https://github.com/km-clay/vicut/wiki/Basic-Usage#-trimming-fields)
+    - [📦 JSON Output](https://github.com/km-clay/vicut/wiki/Basic-Usage#-json-output)
+    - [📏 Linewise Mode](https://github.com/km-clay/vicut/wiki/Basic-Usage#-linewise-mode)
+    - [💡 Tips](https://github.com/km-clay/vicut/wiki/Basic-Usage#-tips)
 - [🚀 Advanced Usage](https://github.com/km-clay/vicut/wiki/Advanced-Usage)
     - [🌀 Nested Repeats](https://github.com/km-clay/vicut/wiki/Advanced-Usage#-nested-repeats)
     - [🏷️ Naming Fields](https://github.com/km-clay/vicut/wiki/Advanced-Usage#%EF%B8%8F-naming-fields)
