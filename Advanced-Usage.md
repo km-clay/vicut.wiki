@@ -1,0 +1,156 @@
+`vicut` is a tool with many possible advanced uses. The four command flags available can be combined in very creative ways.
+
+## 🌀 Nested Repeats
+
+Let's take this contrived input:
+```
+foo bar biz
+biz foo bar
+bar biz foo
+```
+Let's try to extract the first field of each line, then the second field of each line, then the third.  
+  
+Since we cannot use `--linewise` for this, we will have to repeat ourselves quite often here. Luckily, the `-r` flag can be used to keep things concise.
+
+```bash
+echo -e "foo bar biz\nbiz foo bar\nbar biz foo" | vicut --json \
+    -c 'e' \
+    -m 'jb' \
+    -r 2 2 \
+    -m 'wkk' \
+    -n \
+    -r 4 2 
+```
+Produces this JSON object:
+```json
+[
+  {
+    "field_1": "foo",
+    "field_2": "biz",
+    "field_3": "bar"
+  },
+  {
+    "field_1": "bar",
+    "field_2": "foo",
+    "field_3": "biz"
+  },
+  {
+    "field_1": "biz",
+    "field_2": "bar",
+    "field_3": "foo"
+  }
+]
+```
+
+### How this works
+* The first repeat command `-r 2 2` repeats the pair `-c 'e'` and `-m 'jb'`, capturing the first word on each line.
+* Then, we position the cursor on the start of the next field, and move back to the first line with `-m 'wkk'`, followed by a call to `-n` to split to a new field group.
+* We then make another repeat command `-r 4 2` which repeats this entire sequence, including the previous repeat command.
+
+Because calls to `-r` can be nested in this way, you can compose compact, layered field extraction logic without duplicating motion commands.
+
+## Naming Fields
+
+Fields extracted using `-c` can be given names. If using the --json option to format the output as a JSON object, the names given to each field will be used as the key for that field, instead of the default `field_1`, `field_2`, etc.
+
+For instance, let's take this excerpt from the output of `speedtest-cli --list`:
+```
+31200) FiberFast Networks (Portland, OR, United States) [321.23 km]
+```
+We know what each of the fields we want to extract semantically represents, so we can give names to them like this:
+```bash
+echo "31200) FiberFast Networks (Portland, OR, United States) [321.23 km]" | vicut --json \
+    -c name='id' 'e' \
+    -m 'W' \
+    -c name='provider' 't(h' \
+    -c name='location' 'vi)' \
+    -c name='distance' 'vi]'
+```
+Which will produce the following JSON object:
+```json
+[
+  {
+    "distance": "321.23 km",
+    "id": "31200",
+    "location": "Portland, OR, United States",
+    "provider": "FiberFast Networks"
+  }
+]
+```
+
+## 🧹 Editing the Input
+
+In `vicut`, you're not limited to motion commands — you can also run **editing commands** just like in Vim. This can be especially useful for cleaning up noisy input by deleting unwanted text before capturing fields.
+
+For instance:
+```
+useful_data1 some_garbage useful_data2
+```
+
+Let's say we want `useful_data1` and `useful_data2` to exist in the same field. In order to accomplish this, we can do something like:
+```bash
+echo "useful_data1 some_garbage useful_data2" | vicut --json -c 'wdwe'
+```
+which will produce this JSON object:
+```json
+[
+  {
+    "field_1": "useful_data1 useful_data2"
+  }
+]
+```
+
+### How this works
+* `-c 'wdwe'` performs three actions:
+    - `w` Moves to the start of `some_garbage`
+    - `dw` Deletes up to the start of `useful_data2`
+    - `e` Moves to the end of `useful_data2`
+* This results in only capturing the data you need in this particular field, while ignoring any unwanted text.
+
+# Switching Modes
+
+The internal editor currently supports Insert mode, Replace mode, Visual mode, and Normal mode. More will be added as development continues.
+
+## Insert Mode
+
+Insert mode can be used to dynamically inject arbitrary text into the output. Take this input for example:
+```
+some_stuff some_stuff some_stuff
+```
+
+The text is identical between all three fields. This might make it more annoying to work with downstream in the pipeline, if you use pattern matching later on or something. In cases where this could be an issue, you could do something like:
+```bash
+echo "some_stuff some_stuff some_stuff" | vicut --delimiter ' --- ' \
+    -c 'iField 1: <esc>we'
+    -m 'w'
+    -c 'iField 2: <esc>we'
+    -m 'w'
+    -c 'iField 3: <esc>we'
+```
+Which will output:
+```
+Field 1: some_stuff -- Field 2: some_stuff -- Field 3: some_stuff
+```
+
+Note the use of `<esc>` here, to exit insert mode. Common keys and sequences like `escape`, `enter`, and `Ctrl+W` have aliases like `<esc>`, `<enter>`, and `<c-w>` respectively, which map to their corresponding escape sequences internally. More info on this can be found in ALIASES.md
+
+## Visual Mode
+
+Visual mode can be used for more fine grained control over where a field starts and ends. When the program finishes executing a `-c` command, if the internal editor is in Visual mode, it will use the selected range rather than the span of the cursor's motion.
+
+For instance, with this input:
+```
+This text has (some stuff) inside of parenthesis, and [some other stuff] inside of brackets
+```
+
+If you want to easily extract what is inside of the parenthesis and brackets, you can use visual mode with text objects:
+```bash
+echo "This text has (some stuff) inside of parenthesis, and [some other stuff] inside of brackets" | \
+vicut --delimiter ' -- ' -c 'vi)' -c 'vi]'
+```
+which outputs:
+```
+some stuff -- some other stuff
+```
+
+The visual selection automatically moves the start and end of the field to the bounds of the given text object.
