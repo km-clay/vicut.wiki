@@ -87,7 +87,7 @@ For instance:
 useful_data1 some_garbage useful_data2
 ```
 
-Let's say we want `useful_data1` and `useful_data2` to exist in the same field. In order to accomplish this, we can do something like:
+Let's say we want `useful_data1` and `useful_data2` to exist in the same field, but want to ignore `some_garbage`. In order to accomplish this, we can do something like:
 ```bash
 echo "useful_data1 some_garbage useful_data2" | vicut --json -c 'wdwe'
 ```
