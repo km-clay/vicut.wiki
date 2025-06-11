@@ -1,4 +1,3 @@
-# vicut Usage Examples
 
 Below are some example use-cases for `vicut` along with comparisons to standard field extraction tools.
 
