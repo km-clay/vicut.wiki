@@ -36,7 +36,7 @@ speedtest-cli --list | sed -n 's/^\([0-9]*\)) \(.*\) (\(.*\)) \[\(.*\)\]/\1 --- 
 #### `awk`
 Works with some clever delimiter tricks and extra cleanup:
 ```bash
-awk -F'[()]' '{ gsub(/\[|\]/, "", $4); print $1, "---", $2, "---", $3, "---", $4 }'
+speedtest-cli --list | awk -F'[()]' '{ gsub(/\[|\]/, "", $4); print $1, "---", $2, "---", $3, "---", $4 }'
 
 31200 ---  FiberFast Networks  --- Portland, OR, United States ---  321.23 km
 18220 ---  MetroLink Broadband  --- Austin, TX, United States ---  121.47 km
@@ -47,7 +47,7 @@ awk -F'[()]' '{ gsub(/\[|\]/, "", $4); print $1, "---", $2, "---", $3, "---", $4
 #### `vicut`
 Is able to parse this output using this command:
 ```bash
-vicut --linewise --delimiter ' --- ' \
+speedtest-cli --list | vicut --linewise --delimiter ' --- ' \
     -c 'e' \    # Capture to the end of the first word
     -m '2w' \   # Move past the close parenthesis after the id
     -c 't(h' \  # Capture to the next open parenthesis, and then back one
