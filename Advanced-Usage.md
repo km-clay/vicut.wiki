@@ -16,12 +16,12 @@ Since we cannot use `--linewise` for this, we will have to repeat ourselves quit
 
 ```bash
 echo -e "foo bar biz\nbiz foo bar\nbar biz foo" | vicut --json \
-    -c 'e' \
-    -m 'jb' \
-    -r 2 2 \
-    -m 'w2k' \
-    -n \
-    -r 5 2 
+    -c 'e' \    # Capture to the end of this word
+    -m 'jb' \   # Go down one line, then to the start of word we land on
+    -r 2 2 \    # Repeat this process two more times
+    -m 'w2k' \  # After this repetition, go to the next word, and up 2 lines.
+    -n \        # Break the current field group
+    -r 5 2      # Repeat this entire process two more times
 ```
 Produces this JSON object:
 ```json
