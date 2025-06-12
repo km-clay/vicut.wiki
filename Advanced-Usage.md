@@ -132,7 +132,7 @@ Which will output:
 Field 1: some_stuff -- Field 2: some_stuff -- Field 3: some_stuff
 ```
 
-Note the use of `<esc>` here, to exit insert mode. Common keys and sequences like `escape`, `enter`, and `Ctrl+W` have aliases like `<esc>`, `<enter>`, and `<c-w>` respectively, which map to their corresponding escape sequences internally. More info on this can be found in ALIASES.md
+Note the use of `<esc>` here, to exit insert mode. Common keys and sequences like `escape`, `enter`, and `Ctrl+W` have aliases like `<esc>`, `<enter>`, and `<c-w>` respectively, which map to their corresponding escape sequences internally. More info on this can be found in the page on [Control Sequence Aliases](https://github.com/km-clay/vicut/wiki/Control-Sequence-Aliases)
 
 ## 👁️ Visual Mode
 
