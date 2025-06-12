@@ -56,6 +56,7 @@ Because calls to `-r` can be nested in this way, you can compose compact, two-di
 Fields extracted using `-c` can be given names.  
 * If using the --json option to format the output as a JSON object, the names given to each field will be used as the key for that field, instead of the default `1`, `2`, etc.  
 * If using the --template option to specify an output format, these names will be used in the format placeholders instead of the default `1`, `2`, etc.  
+  
 This is great for future readability, as you can write down exactly what each cut is attempting to extract.
 
 
