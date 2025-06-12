@@ -7,6 +7,7 @@ Table of contents:
     - [🎯 Multiple Captures](https://github.com/km-clay/vicut/wiki/Basic-Usage#-multiple-captures)
     - [🔁 Repeats](https://github.com/km-clay/vicut/wiki/Basic-Usage#-repeats)
     - [🧹 Trimming Fields](https://github.com/km-clay/vicut/wiki/Basic-Usage#-trimming-fields)
+    - [🧩 Format Templates](https://github.com/km-clay/vicut/wiki/Basic-Usage#-format-templates)
     - [📦 JSON Output](https://github.com/km-clay/vicut/wiki/Basic-Usage#-json-output)
     - [📏 Linewise Mode](https://github.com/km-clay/vicut/wiki/Basic-Usage#-linewise-mode)
     - [💡 Tips](https://github.com/km-clay/vicut/wiki/Basic-Usage#-tips)
