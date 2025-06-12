@@ -139,10 +139,10 @@ This makes `vicut` especially useful in pipelines that feed into tools like `jq`
 By default, `vicut` operates on the entire input buffer. If you want to apply the same commands to each line of input individually, use `--linewise`:
 
 ```bash
-nmcli dev | tail -n +2 | vicut --linewise --delimiter ' --- '&#x20;
--c 'E' -m 'w'&#x20;
--r 2 1&#x20;
--c 'ef)' -m 'w'&#x20;
+nmcli dev | tail -n +2 | vicut --linewise --delimiter ' --- ' \
+-c 'E' -m 'w' \
+-r 2 1 \
+-c 'ef)' -m 'w' \
 -c '\$'
 ```
 
@@ -156,13 +156,5 @@ If you have direct access to the input you'd like to slice, or know it's formatt
 3. Perform the desired sequence of motions or edits
 4. Press q to stop recording
 5. Use `:put z` to paste the recorded macro into the buffer — this will give you the sequence of Vim commands you used, which you can easily copy into a `vicut` command
-
-    
-
-    Start recording a macro (e.g., qz to record into register z)
-
-    
-    
-    
 
 This lets you “prototype” vicut command strings in a familiar environment before bringing them into your shell workflow.
