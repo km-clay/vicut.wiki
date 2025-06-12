@@ -45,7 +45,7 @@ Produces this JSON object:
 ### How this works
 * The first repeat command `-r 2 2` repeats the pair `-c 'e'` and `-m 'jb'`, capturing the first word on each line.
 * Then, we position the cursor on the start of the next field, and move back to the first line with `-m 'wkk'`, followed by a call to `-n` to split to a new field group.
-* We then make another repeat command `-r 4 2` which repeats this entire sequence, including the previous repeat command.
+* We then make another repeat command `-r 5 2` which repeats this entire sequence, including the previous repeat command.
 
 Because calls to `-r` can be nested in this way, you can compose compact, two-dimensional field extraction logic without duplicating motion commands.
 
