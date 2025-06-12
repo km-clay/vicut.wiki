@@ -23,9 +23,9 @@ Running `speedtest-cli --list` will show a list of servers that the program can 
 Immediately fails due to the presence of spaces within fields like the city name and distance. 
 
 #### `sed`
-Can do the job using this somewhat complex regular expression:
+Can do the job using this compact but technically involved regular expression:
 ```bash
-speedtest-cli --list | sed -n 's/^\([0-9]*\)) \(.*\) (\(.*\)) \[\(.*\)\]/\1 --- \2 --- \3 --- \4/p'
+speedtest-cli --list | sed -E -e 's/[][]//g' -e 's/(\) | \()/ ---- /g'
 
 31200 --- FiberFast Networks --- Portland, OR, United States --- 321.23 km
 18220 --- MetroLink Broadband --- Austin, TX, United States --- 121.47 km
@@ -80,9 +80,9 @@ p2p-dev-wlp9s0  wifi-p2p  disconnected            --
 Once again, fails immediately due to inconsistent use of field separators in the input.
 
 #### `sed`
-Requires this messy regex that was pretty time consuming to write and test:
+sed can solve this by using some trickery to replace the spaces with the delimiter itself:
 ```bash
-sed -E 's/^([^ ]+)[[:space:]]+([^ ]+)[[:space:]]+([^ ]+([[:space:]]\([^)]+\))?)[[:space:]]+(.*)$/\1 --- \2 --- \3 --- \5/'
+sed -E -e 's/ *$//' -e 's/ {2,}/ --- /g'
 
 DEVICE --- TYPE --- STATE --- CONNECTION         
 enp10s0 --- ethernet --- connected --- Wired connection 1 
