@@ -17,7 +17,7 @@ echo -e "foo bar biz\nbiz foo bar\nbar biz foo" | vicut --json \
     -c 'e' \
     -m 'jb' \
     -r 2 2 \
-    -m 'wkk' \
+    -m 'w2k' \
     -n \
     -r 5 2 
 ```
