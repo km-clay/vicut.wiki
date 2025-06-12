@@ -25,19 +25,19 @@ Produces this JSON object:
 ```json
 [
   {
-    "field_1": "foo",
-    "field_2": "biz",
-    "field_3": "bar"
+    "1": "foo",
+    "2": "biz",
+    "3": "bar"
   },
   {
-    "field_1": "bar",
-    "field_2": "foo",
-    "field_3": "biz"
+    "1": "bar",
+    "2": "foo",
+    "3": "biz"
   },
   {
-    "field_1": "biz",
-    "field_2": "bar",
-    "field_3": "foo"
+    "1": "biz",
+    "2": "bar",
+    "3": "foo"
   }
 ]
 ```
@@ -51,7 +51,7 @@ Because calls to `-r` can be nested in this way, you can compose compact, two-di
 
 # 🏷️ Naming Fields
 
-Fields extracted using `-c` can be given names. If using the --json option to format the output as a JSON object, the names given to each field will be used as the key for that field, instead of the default `field_1`, `field_2`, etc.
+Fields extracted using `-c` can be given names. If using the --json option to format the output as a JSON object, the names given to each field will be used as the key for that field, instead of the default `1`, `2`, etc.
 
 For instance, let's take this excerpt from the output of `speedtest-cli --list`:
 ```
@@ -95,7 +95,7 @@ which will produce this JSON object:
 ```json
 [
   {
-    "field_1": "useful_data1 useful_data2"
+    "1": "useful_data1 useful_data2"
   }
 ]
 ```
