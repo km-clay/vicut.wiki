@@ -83,6 +83,22 @@ Which will produce the following JSON object:
 ]
 ```
 
+Conversely, if using the same command but with the --template option to specify an output format:
+```bash
+echo "31200) FiberFast Networks (Portland, OR, United States) [321.23 km]" | \
+vicut --template "{{id}} - {{provider}} @ {{location}} ({{distance}})"
+    -c name='id' 'e' \
+    -m 'W' \
+    -c name='provider' 't(h' \
+    -c name='location' 'vi)' \
+    -c name='distance' 'vi]'
+```
+`vicut` will map the named fields to the placeholders like this:
+```text
+31200 - FiberFast Networks @ Portland, OR, United States (321.23 km)
+```
+
+
 # 🧹 Editing the Input
 
 In `vicut`, you're not limited to motion commands — you can also run **editing commands** just like in Vim. This can be especially useful for cleaning up noisy input by deleting unwanted text before capturing fields.
