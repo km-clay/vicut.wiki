@@ -62,6 +62,8 @@ For instance, let's take this excerpt from the output of `speedtest-cli --list`:
 ```
 31200) FiberFast Networks (Portland, OR, United States) [321.23 km]
 ```
+### Example with `--json`
+
 We know what each of the fields we want to extract semantically represents, so we can give names to them like this:
 ```bash
 echo "31200) FiberFast Networks (Portland, OR, United States) [321.23 km]" | vicut --json \
@@ -82,6 +84,7 @@ Which will produce the following JSON object:
   }
 ]
 ```
+### Example with `--template`
 
 Conversely, if using the same command but with the --template option to specify an output format:
 ```bash
