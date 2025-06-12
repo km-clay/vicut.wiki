@@ -68,7 +68,7 @@ echo "a b c d e f" | vicut --delimiter ' | ' -c 'e' -m 'w' -r 2 2
 a | b | c 
 ```
 
-This runs the `-c 'e' -m 'w'` pair twice, then repeats the whole group 2 times — effectively capturing four words.
+This runs the `-c 'e' -m 'w'` pair twice, then repeats the whole group 2 times — effectively capturing three words.
 
 ---
 
