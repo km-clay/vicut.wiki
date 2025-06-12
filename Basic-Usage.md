@@ -98,8 +98,8 @@ echo "foo bar" | vicut --json -c 'e' -m 'w' -c 'e'
 ```json
 [
     {
-    "field_1": "foo",
-    "field_2": "bar"
+    "1": "foo",
+    "2": "bar"
     }
 ]
 ```
