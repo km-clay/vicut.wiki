@@ -2,6 +2,8 @@
 
 # 🌀 Nested Repeats
 
+The `-r <N> <R>` flag is used to repeat commands. The flag repeats `N` commands `R` times. The repeat flag is capable of calling other repeat flags, which allows you to construct multi-dimensional field extractions.
+
 Let's take this contrived input:
 ```
 foo bar biz
