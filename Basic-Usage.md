@@ -87,6 +87,32 @@ bar
 
 ---
 
+# 🧩 Format Templates
+
+The `--template` option allows you to define a custom output format for each field group.
+
+Fields extracted by `vicut` can be interpolated into the format string using `{{double braces}}`. By default, fields are numbered starting from 1 (e.g., `{{1}}`, `{{2}}`, etc.). If you've assigned a name to a field using `-c 'name=<name>'`, you should use that name in the placeholder instead.
+
+Here is an example:
+```bash
+echo -e "foo bar biz\nbiz foo bar\nbar biz foo" | vicut --linewise --template "< {{1}} > ( {{2}} ) { {{3}} }" \
+-c 'e' \
+-m 'w' \
+-r 2 2 \
+-m '0j' \
+-r 4 2
+```
+Which gives the output: 
+```text
+< foo > ( bar ) { biz }
+< biz > ( foo ) { bar }
+< bar > ( biz ) { foo }
+```
+
+This is especially useful when you want to pass vicut's output into another program or shape it to match an existing format.
+
+---
+
 # 📦 JSON Output
 
 Pass `--json` to structure your output as machine-readable JSON objects:
