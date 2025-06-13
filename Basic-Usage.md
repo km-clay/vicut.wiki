@@ -146,7 +146,7 @@ nmcli dev | tail -n +2 | vicut --linewise --delimiter ' --- ' \
 -c '\$'
 ```
 
-This is particularly useful for table-like output (e.g. from `nmcli`, `ps`, or `ls -l`), where each line represents a record.
+This is particularly useful for table-like output (e.g. from `nmcli`, `ps`, or `ls -l`), where each line represents a record. When running in linewise mode, `vicut` leverages multi-threading to perform text processing operations in parallel.
 
 # 💡 Tips
 
