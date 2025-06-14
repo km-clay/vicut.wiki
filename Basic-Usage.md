@@ -96,6 +96,7 @@ echo "The quick brown fox jumps over the lazy dog" | vicut -c '/fox<CR>'
 ```text
 The quick brown f
 ```
+Note that pattern searches are punctuated by a `<CR>`, which is internally replaced with a carriage return (`\r`)
 
 Just like in vim, searching for a pattern in this way will move the cursor *to the start* of the pattern.
   
