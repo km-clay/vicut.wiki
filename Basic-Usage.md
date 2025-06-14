@@ -151,7 +151,10 @@ This is especially useful when you want to pass vicut's output into another prog
 Pass `--json` to structure your output as machine-readable JSON objects:
 
 ```bash
-echo "foo bar" | vicut --json -c 'e' -m 'w' -c 'e'
+echo "foo bar" | vicut --json \
+-c 'e' \
+-m 'w' \
+-c 'e'
 ```
 
 ```json
@@ -166,7 +169,10 @@ echo "foo bar" | vicut --json -c 'e' -m 'w' -c 'e'
 Giving the `name=<NAME>` parameter to your `-c` calls allows you to choose what the key for each field will be in the resulting json objects.
 
 ```bash
-echo "foo bar" | vicut --json -c name="field_1" 'e' -m 'w' -c name="field_2" 'e'
+echo "foo bar" | vicut --json \
+-c name="field_1" 'e' \
+-m 'w' \
+-c name="field_2" 'e'
 ```
 ```json
 [
