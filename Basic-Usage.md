@@ -61,7 +61,7 @@ In this example:
 The `-r` flag allows you to repeat a sequence of commands, reducing repetition and enabling structured field extraction.
 
 ```bash
-echo "a b c d e f" | vicut --delimiter ' | ' -c 'e' -m 'w' -r 2 2
+echo "a b c d e f" | vicut --delimiter ' | ' -c 'wge' -m 'w' -r 2 2
 ```
 
 ```text
