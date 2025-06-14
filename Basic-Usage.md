@@ -152,9 +152,9 @@ Pass `--json` to structure your output as machine-readable JSON objects:
 
 ```bash
 echo "foo bar" | vicut --json \
--c 'e' \
--m 'w' \
--c 'e'
+    -c 'e' \
+    -m 'w' \
+    -c 'e'
 ```
 
 ```json
@@ -170,9 +170,9 @@ Giving the `name=<NAME>` parameter to your `-c` calls allows you to choose what 
 
 ```bash
 echo "foo bar" | vicut --json \
--c name="field_1" 'e' \
--m 'w' \
--c name="field_2" 'e'
+    -c name="field_1" 'e' \
+    -m 'w' \
+    -c name="field_2" 'e'
 ```
 ```json
 [
