@@ -193,10 +193,10 @@ By default, `vicut` operates on the entire input buffer. If you want to apply th
 
 ```bash
 nmcli dev | tail -n +2 | vicut --linewise --delimiter ' --- ' \
--c 'E' -m 'w' \
--r 2 1 \
--c 'ef)' -m 'w' \
--c '\$'
+    -c 'E' -m 'w' \
+    -r 2 1 \
+    -c 'ef)' -m 'w' \
+    -c '$'
 ```
 ```text
 enp8s0 --- ethernet --- connected --- Wired connection 1 
