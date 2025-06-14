@@ -157,8 +157,22 @@ echo "foo bar" | vicut --json -c 'e' -m 'w' -c 'e'
 ```json
 [
     {
-    "1": "foo",
-    "2": "bar"
+        "1": "foo",
+        "2": "bar"
+    }
+]
+```
+
+Giving the `name=<NAME>` parameter to your `-c` calls allows you to choose what the key for each field will be in the resulting json objects.
+
+```bash
+echo "foo bar" | vicut --json -c name="field_1" 'e' -m 'w' -c name="field_2" 'e'
+```
+```json
+[
+    {
+        "field_1": "foo",
+        "field_2": "bar"
     }
 ]
 ```
