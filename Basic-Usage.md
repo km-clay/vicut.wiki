@@ -87,6 +87,38 @@ bar
 
 ---
 
+# 🔍 Pattern Matching
+
+`vicut` supports vim's `/` and `?` commands for finding patterns in the current buffer. They can be used like this:
+```bash
+echo "The quick brown fox jumps over the lazy dog" | vicut -c '/fox<CR>'
+```
+```text
+The quick brown f
+```
+
+Just like in vim, searching for a pattern in this way will move the cursor *to the start* of the pattern.
+  
+Note that also just like vim, the text after the `/` is treated as a regular expression.
+```bash
+echo "The quick brown fox jumps over the lazy dog" | vicut -c '/.o.<CR>'
+```
+```text
+The quick brown f
+```
+The difference, however, is that `vicut`'s regex syntax *currently* uses the Rust regex syntax, and not the vim regex syntax, so there are minor differences. Full parity with vim's regex engine will be implemented in the future.
+
+The `n` and `N` commands also work how you would expect:
+```bash
+echo "The quick brown fox jumps over the lazy dog" | vicut -c '/.o.<CR>n'
+```
+```text
+The quick brown fox jumps over the lazy d
+```
+Naturally, `n` moves to the next match, and `N` moves to the previous match. If no matches are found in the target direction, it will wrap back to the first/last match in the buffer depending on the direction you are moving in.
+
+---
+
 # 🧩 Format Templates
 
 The `--template` option allows you to define a custom output format for each field group.
