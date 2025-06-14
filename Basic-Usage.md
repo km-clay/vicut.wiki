@@ -101,7 +101,7 @@ Just like in vim, searching for a pattern in this way will move the cursor *to t
   
 Note that also just like vim, the text after the `/` is treated as a regular expression.
 ```bash
-echo "The quick brown fox jumps over the lazy dog" | vicut -c '/\b.o.<CR>'
+echo "The quick brown fox jumps over the lazy dog" | vicut -c '/\b.o.\b<CR>'
 ```
 ```text
 The quick brown f
@@ -110,7 +110,7 @@ The difference, however, is that `vicut`'s regex syntax *currently* uses the Rus
 
 The `n` and `N` commands also work how you would expect:
 ```bash
-echo "The quick brown fox jumps over the lazy dog" | vicut -c '/\b.o.<CR>n'
+echo "The quick brown fox jumps over the lazy dog" | vicut -c '/\b.o.\b<CR>n'
 ```
 ```text
 The quick brown fox jumps over the lazy d
