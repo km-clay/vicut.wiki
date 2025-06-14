@@ -198,6 +198,12 @@ nmcli dev | tail -n +2 | vicut --linewise --delimiter ' --- ' \
 -c 'ef)' -m 'w' \
 -c '\$'
 ```
+```text
+enp8s0 --- ethernet --- connected --- Wired connection 1 
+lo --- loopback --- connected (externally) --- lo                 
+wlp15s0 --- wifi --- disconnected --- --                 
+p2p-dev-wlp15s0 --- wifi-p2p --- disconnected --- --
+```
 
 This is particularly useful for table-like output (e.g. from `nmcli`, `ps`, or `ls -l`), where each line represents a record. When running in linewise mode, `vicut` leverages multi-threading to perform text processing operations in parallel.
 
