@@ -106,6 +106,7 @@ vicut --template "{{id}} - {{provider}} @ {{location}} ({{distance}})"
 
 # 🧹 Editing the Input
 
+#### Editing commands
 In `vicut`, you're not limited to motion commands — you can also run **editing commands** just like in Vim. This can be especially useful for cleaning up noisy input by deleting unwanted text before capturing fields.
 
 For instance:
@@ -132,6 +133,30 @@ which will produce this JSON object:
     - `dw` Deletes up to the start of `useful_data2`
     - `e` Moves to the end of `useful_data2`
 * This results in only capturing the data you need in this particular field, while ignoring any unwanted text.
+
+#### Substitution
+You can also use `:s` to substitute text in the buffer the same way you can in Vim.  
+Take this input for example:
+```text
+foo bar foo
+bar foo bar
+foo bar foo
+```
+Let's replace each instance of "foo" with "bar", and each instance of "bar" with "foo".
+```bash
+echo -e "foo bar foo\nbar foo bar\nfoo bar foo" | vicut \
+    -m ":%s/foo/###/g"
+    -m ":%s/bar/%%%/g"
+    -m ":%s/###/bar/g"
+    -m ":%s/%%%/foo/g"
+    -c "G"
+```
+This outputs:
+```text
+bar foo bar
+foo bar foo
+bar foo bar
+```
 
 # 🎛️ Switching Modes
 
