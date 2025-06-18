@@ -232,10 +232,10 @@ Also, if you had a visual mode selection before entering Ex mode, the range of l
 
 Ex mode commands open up a myriad of text processing capabilities that far exceed current standard command line text processors. For instance:
 
-* Find a function definition in a group of files and copy it using your clipboard manager
+* Find a function definition in a file and copy it using your clipboard manager
 ```bash
 # Pipes the visual selection into wl-copy
-vicut -m "/fn func_name" -m "v$%:w !wl-copy"
+vicut -m "/fn func_name" -m "v$%:w !wl-copy" file.rs
 ```
 
 * Append the date to the end of a group of files
