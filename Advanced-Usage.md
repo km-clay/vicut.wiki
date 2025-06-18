@@ -205,3 +205,46 @@ some stuff -- some other stuff
 ```
 
 The visual selection automatically moves the start and end of the field to the bounds of the given text object.
+
+## 🧰 Ex Mode
+
+Ex mode unlocks powerful editing and batch-processing operations, giving you fine-grained control over buffer contents. `vicut`'s implementation of Ex mode is currently limited compared to the substantial breadth of Vim's Ex mode logic, but it currently implements the necessities.
+
+#### Line Selection
+Lines can be selected in `vicut`'s Ex mode the same way they can in Vim. You can give a single line address to select one line, or two line addresses separated by a comma to select a range. `vicut` currently supports the following types of selections:
+* **`:1,5`/`:5`** Literal lines/ranges
+* **`:%`** Entire buffer
+* **`:$`** Last line
+* **`:.`** Current line
+* **`:/pattern/,?pattern?`** Find the first line from the cursor that matches a pattern. `/` goes forward, `?` goes backward.
+
+Also, if you had a visual mode selection before entering Ex mode, the range of lines you had selected will automatically be used.
+
+#### Commands
+`vicut` currently supports the following Ex mode commands:
+* **`:d`** Delete selected lines
+* **`:y`** Yank selected lines
+* **`:p`** Put text from register
+* **`:r <FILE>`/`:r !<COMMAND>`** Read from file or shell command. Can be used to dynamically insert text from files, or from the output of commands. If given a line, the text will be inserted after that line. If given a range of lines, the text will be inserted after the last line. Inserts after the cursor's line by default.
+* **`:w <FILE>`/`:w >> <FILE>`/`:w !<COMMAND>`** Write to a file, or pipe selected lines into a shell command. The `>>` operator appends to a file instead of truncating.
+* **`:s/old_pattern/new_pattern/flags`** Replace instances of `old_pattern` with `new_pattern` on selected lines. The `/` delimiting the patterns can be any non-alphanumeric character, but the same delimiter must be used in all three separations, e.g. `:s#foo#bar#`, `:s,foo,bar,` etc. Currently, the only substitution flag that is implemented is `g`, as the other ones are only useful in an interactive context. Appending `g` to the end of a substitution will replace *all* instances of `old_pattern` on each line with `new_pattern`, instead of just the first
+* **`:g/pattern/command`** Execute the given Ex mode command on all lines that match the given pattern. This behavior can be inverted with `:g!` to make it run the command on all lines that *don't* match the given pattern.
+
+Ex mode commands open up a myriad of text processing capabilities that far exceed current standard command line text processors. For instance:
+
+* Find a function definition in a group of files and copy it using your clipboard manager
+```bash
+# Pipes the visual selection into wl-copy
+vicut -m "/fn func_name" -m "v$%:w !wl-copy"
+```
+
+* Append the date to the end of a group of files
+```bash
+# Inserts a two newlines at the end of the buffer, and writes the output of the date command
+vicut -m "Go<CR><esc>:w !date" logs/**/*.log
+```
+
+* Replace all instances of a symbol in your codebase with a new one
+```bash
+vicut -m ":%s/old_var_name/new_var_name/g" src/**/*.rs
+```
