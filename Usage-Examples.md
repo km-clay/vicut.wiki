@@ -1,10 +1,50 @@
+Below are some examples of how `vicut` can be used to bring Vim's capabilities to the shell.
 
-Below are some example use-cases for `vicut` along with comparisons to standard field extraction tools.
+## Text Processing Examples
 
-## 📡 Exhibit A: `speedtest-cli --list`
+`vicut` has a wide range of tools when it comes to operating on input. Here are a few possibilities afforded to you:
 
-Running `speedtest-cli --list` will show a list of servers that the program can use to run a speed test. The output of `speedtest-cli --list` is very readable for humans, but non-trivial for machines due to the inconsistent use of spaces.
+### Append the date to a group of log files
+```bash
+vicut -i -m "Go<esc>:r !date" logs/*.log
 ```
+This will use `G` and `o` to create a new line at the end of the file, and then `:r !date` writes the output of `date` into the buffer. Using the `-i` flag here edits the files directly. `-i` is a destructive action, if you want to back up the files before editing, you can pass `--backup` with `-i`.
+
+### Extract a function definition into a separate file
+```bash
+vicut -m ":g/fn func_name/normal! v$%:w func.txt" src/**/*.rs
+```
+This uses Ex mode with `:g` to find a line matching the given pattern, and then executes a normal mode sequence on it. The normal mode sequence given here will select the entire function, and then use the selected lines with `:w` to write the selection to `func.txt`
+
+### Replace all instances of a symbol with a new pattern
+```bash
+vicut -i -m ":%s/old_symbol/new_symbol/g" src/**/*.rs
+```
+Very `sed`-like, but to be expected as Vim's Ex mode and `sed` share the same ancestor.
+
+## Field Extraction Examples
+
+`vicut` can use Vim motions to easily extract structured data from input files or text.
+
+For instance, lets say we want to extract the word 'dog' in this case:
+```text
+The quick brown fox jumps over the lazy dog
+```
+We would use:
+```bash
+vicut -m '$B' -c 'e'
+```
+And get this output:
+```text
+dog
+```
+
+
+This works because we positioned the cursor at the start of the last word with `-m '$B'` and then cut to the end of the last word with `-c 'e'`
+
+In a less contrived example, let's say we want to extract all of the useful information from the output of `speedtest cli --list` into cleanly separated fields:
+
+```text
 31200) FiberFast Networks (Portland, OR, United States) [321.23 km]
 18220) MetroLink Broadband (Austin, TX, United States) [121.47 km]
 29834) Skyline Internet (Denver, CO, United States) [295.88 km]
@@ -16,129 +56,117 @@ Running `speedtest-cli --list` will show a list of servers that the program can 
 18734) NetHarbor (Phoenix, AZ, United States) [520.11 km]
 80001) NovaFiber (Seattle, WA, United States) [643.89 km]
 ```
+This output would require some weird hacks from tools like `sed` or `awk` to do something like replace the parenthesis with some uniform delimiter, and then delete the brackets from the distance, but `vicut` can do this in a more intuitive way since we have access to Vim's extremely powerful Text Objects.
 
-### 📊 Tool Comparison
-
-#### `cut`
-Immediately fails due to the presence of spaces within fields like the city name and distance. 
-
-#### `sed`
-Can do the job using this compact but technically involved regular expression:
-```bash
-speedtest-cli --list | sed -E -e 's/[][]//g' -e 's/(\) | \()/ ---- /g'
-
-31200 --- FiberFast Networks --- Portland, OR, United States --- 321.23 km
-18220 --- MetroLink Broadband --- Austin, TX, United States --- 121.47 km
-29834 --- Skyline Internet --- Denver, CO, United States --- 295.88 km
-. . .
-```
-
-#### `awk`
-Works with some clever delimiter tricks and extra cleanup:
-```bash
-speedtest-cli --list | awk -F'[()]' '{ gsub(/\[|\]/, "", $4); print $1, "---", $2, "---", $3, "---", $4 }'
-
-31200 ---  FiberFast Networks  --- Portland, OR, United States ---  321.23 km
-18220 ---  MetroLink Broadband  --- Austin, TX, United States ---  121.47 km
-29834 ---  Skyline Internet  --- Denver, CO, United States ---  295.88 km
-. . .
-```
-
-#### `vicut`
-Is able to parse this output using this command:
 ```bash
 speedtest-cli --list | vicut --linewise --delimiter ' --- ' \
     -c 'e' \    # Capture to the end of the first word
-    -m '2w' \   # Move past the close parenthesis after the id
-    -c 't(h' \  # Capture to the next open parenthesis, and then back one
+    -m '2w' \   # Skip over ')' after the id
+    -c 't(h' \  # Capture up to ')', and then move back one
     -c 'vi)' \  # Capture inside of parenthesis
     -c 'vi]'    # Capture inside of brackets
+```
 
+Which results in output like this:
+```text
 31200 --- FiberFast Networks --- Portland, OR, United States --- 321.23 km
 18220 --- MetroLink Broadband --- Austin, TX, United States --- 121.47 km
 29834 --- Skyline Internet --- Denver, CO, United States --- 295.88 km
-. . .
-```
-This showcases the use of **visual mode and text objects** for precise field extraction. If the internal editor is in visual mode at the end of a command, it returns just the selected range—rather than the entire motion span.  
-  
-This allows for fine-grained control over field boundaries: you can enter visual mode, position the end of the selection, and then use the `o` motion to jump back and refine the start of the selection. This mirrors how Vim itself allows back-and-forth selection editing and makes `vicut` unusually expressive for semi-structured text.
-
-## 🌐 Exhibit B: `nmcli dev`
-Running `nmcli dev` lists all of your network devices, their types, states, and the names of their connections. Once again this output is very readable for humans, but is tricky for machines to handle due to the inconsistent use of spaces.
-
-```
-DEVICE          TYPE      STATE                   CONNECTION         
-enp10s0         ethernet  connected               Wired connection 1 
-wlp9s0          wifi      connected               NETWORK NAME
-lo              loopback  connected (externally)  lo                 
-p2p-dev-wlp9s0  wifi-p2p  disconnected            --
+...
 ```
 
-### 📊 Tool Comparison
+This also showcases how visual mode can be used with `-c`, if the internal editor is in visual mode at the end of a `-c` command, it will return the selected range as a field rather than the span of the cursor's movement.
 
-#### `cut`
-Once again, fails immediately due to inconsistent use of field separators in the input.
+### Formatting Field Output
 
-#### `sed`
-sed can solve this by using some trickery to replace the spaces with the delimiter itself:
+Let's say we wanted to extract the previous data into something more structured. Instead of using `--delimiter ' --- '`, we could instead use `--json` or `--template` to format the output.
+
 ```bash
-sed -E -e 's/ *$//' -e 's/ {2,}/ --- /g'
-
-DEVICE --- TYPE --- STATE --- CONNECTION         
-enp10s0 --- ethernet --- connected --- Wired connection 1 
-wlp9s0 --- wifi --- connected --- NETWORK NAME       
-lo --- loopback --- connected (externally) --- lo                 
-p2p-dev-wlp9s0 --- wifi-p2p --- disconnected --- --
+speedtest-cli --list | vicut --linewise --json \
+    -c 'e' \    # Capture to the end of the first word
+    -m '2w' \   # Skip over ')' after the id
+    -c 't(h' \  # Capture up to ')', and then move back one
+    -c 'vi)' \  # Capture inside of parenthesis
+    -c 'vi]'    # Capture inside of brackets
 ```
 
-#### `awk`
-The `awk` solution for parsing this output is very involved compared to most `awk` field extraction operations:
-```bash
-awk '
-NR == 1 { print $1, "---", $2, "---", $3, "---", $4; next }
-{
-  device = $1
-  type = $2
-
-  # Field 3 and possibly 4 make up the STATE (e.g. "connected (externally)")
-  state = $3
-  i = 4
-  if ($4 ~ /^\(/) {
-    state = state " " $4
-    i = 5
+Which results in output like this:
+```json
+[
+  {
+    "1": "31200",
+    "2": "FiberFast Networks",
+    "3": "Portland, OR, United States",
+    "4": "321.23 km"
+  },
+  {
+    "1": "18220",
+    "2": "MetroLink Broadband",
+    "3": "Austin, TX, United States",
+    "4": "121.47 km"
   }
-
-  # Remaining fields are the CONNECTION
-  connection = $i
-  for (j = i + 1; j <= NF; j++) {
-    connection = connection " " $j
-  }
-
-  print device, "---", type, "---", state, "---", connection
-}'
-
-DEVICE --- TYPE --- STATE --- CONNECTION
-enp10s0 --- ethernet --- connected --- Wired connection 1
-wlp9s0 --- wifi --- connected --- NETWORK NAME
-lo --- loopback --- connected (externally) --- lo
-p2p-dev-wlp9s0 --- wifi-p2p --- disconnected --- --
+]
 ```
 
-#### `vicut`
-The solution using `vicut` for parsing this output is very concise by comparison:
+And `--template` can be used to specify a format string with placeholders that look like `{{1}}`, `{{2}}`, and so on. `vicut` will then interpolate fields into the given placeholders:
 ```bash
-vicut --linewise --trim-fields --delimiter ' --- ' \  
-    -c 'E' \    # Capture to end of word
-    -m 'w' \    # Move to start of next word
-    -r 2 1 \    # Repeat 2 commands 1 time
-    -c 'ef)' \  # Capture to end of word, or the next close parenthesis if one exists
-    -m 'w' \    # Move to start of next word
-    -c '$'      # Capture to end of line
-
-DEVICE --- TYPE --- STATE --- CONNECTION
-enp10s0 --- ethernet --- connected --- Wired connection 1
-wlp9s0 --- wifi --- connected --- NETWORK NAME
-lo --- loopback --- connected (externally) --- lo
-p2p-dev-wlp9s0 --- wifi-p2p --- disconnected --- --
+speedtest-cli --list | vicut --linewise  \
+    --template "Id: {{1}}, Provider: {{2}}, Location: {{3}}, Distance: {{4}}" \
+    -c 'e' \    # Capture to the end of the first word
+    -m '2w' \   # Skip over ')' after the id
+    -c 't(h' \  # Capture up to ')', and then move back one
+    -c 'vi)' \  # Capture inside of parenthesis
+    -c 'vi]'    # Capture inside of brackets
 ```
-This command in particular also demonstrates how the `f` and `t` character-search motions can act like conditionals. If the target character (e.g. `)`) exists, the cursor moves; if not, it stays put — allowing `vicut` to gracefully handle optional formatting, like `(externally)` in the `STATE` field, without extra logic.
+Which will look like this:
+```text
+Id: 31200, Provider: FiberFast Networks, Location: Portland, OR, United States, Distance: 321.23 km
+Id: 18220, Provider: MetroLink Broadband, Location: Austin, TX, United States, Distance: 121.47 km
+Id: 29834, Provider: Skyline Internet, Location: Denver, CO, United States, Distance: 295.88 km
+```
+
+We use `--linewise` mode for this because the formatting of each line is uniform, so each line can be reasonably treated as a separate input and emitted as a separate record in the output. This prevents unnecessary repetition of commands, and allows one to operate on formatted files/inputs of arbitrary length.
+
+#### Naming Fields
+
+We can also give names to fields extracted by using `-c`, which will make the data more expressive for `--json`, and make the format string more readable for `--template`. Simply add `name=<NAME>` inbetween `-c` and the command, like `-c name='field' '5e'`
+
+For example, with `--json`:
+```bash
+speedtest-cli --list | vicut --linewise --json \
+    -c name=id 'e' \
+    -m '2w' \
+    -c name=provider 't(h' \
+    -c name=location 'vi)' \
+    -c name=distance 'vi]'
+```
+
+Which results in a nicely formatted array:
+```json
+[
+  {
+    "id": "31200",
+    "provider": "FiberFast Networks",
+    "location": "Portland, OR, United States",
+    "distance": "321.23 km"
+  },
+  {
+    "id": "18220",
+    "provider": "MetroLink Broadband",
+    "location": "Austin, TX, United States",
+    "distance": "121.47 km"
+  }
+]
+```
+
+And for usage with `--template`
+```bash
+speedtest-cli --list | vicut --linewise \
+    --template "Id: {{id}}, Provider: {{provider}}, Location: {{location}}, Distance: {{distance}}" \
+    -c name=id 'e' \
+    -m '2w' \
+    -c name=provider 't(h' \
+    -c name=location 'vi)' \
+    -c name=distance 'vi]'
+```
+Output stays the same.
