@@ -1,4 +1,4 @@
-While `vicut` aims for full feature parity with Vim, there are going to be some logical differences between the two. This page will document those differences, to act as a reference in the case of unexpected behavior.
+While `vicut` aims for full feature parity with Vim, there are going to be some logical differences between the two. This page will document those differences, to act as a reference in the case of any unexpected behaviors.
 
 ## Regex
 
