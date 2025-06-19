@@ -1,3 +1,4 @@
+
 This document outlines the basic usage of `vicut`.
 
 # 🪓 Field Extraction
@@ -69,6 +70,41 @@ a | b | c
 ```
 
 This runs the `-c 'e' -m 'w'` pair twice, then repeats the whole group 2 times — effectively capturing three words.
+
+---
+
+# Conditional Commands
+
+The `-g` flag allows you to scope a sequence of commands to only be executed on lines that match a given pattern. the `--end` flag allows you to end the scope of the `-g` flag. For the purposes of repeating using `-r`, the `-g` flag and all of the commands in its scope count as a single action.
+
+```bash
+echo -e "Lorem Ipsum\nDolor Sit\nAmet" | vicut --json \
+    -g 'Ipsum' \
+        -c '2e' \
+    --end \
+    -g 'Dolor' \
+        -m 'w' \
+        -c 'e' \
+    --end 
+    -g 'Amet' \
+        -m 'cwReplaced' \
+        -c 'b' \
+    --end
+    -m 'gg' \
+    -c 'G'
+```
+
+Produces this JSON object:
+```json
+[
+  {
+    "1": "Lorem Ipsum",
+    "2": "Sit",
+    "3": "Replaced",
+    "4": "Lorem Ipsum\nDolor Sit\nReplaced\n"
+  }
+]
+```
 
 ---
 
