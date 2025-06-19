@@ -27,3 +27,5 @@ Table of contents:
         - [📊 Tool Comparison](https://github.com/km-clay/vicut/wiki/Usage-Examples#-tool-comparison)
     - [🌐 Exhibit B: `nmcli dev`](https://github.com/km-clay/vicut/wiki/Usage-Examples#-exhibit-b-nmcli-dev)
         - [📊 Tool Comparison](https://github.com/km-clay/vicut/wiki/Usage-Examples#-tool-comparison-1)
+- [Differences between Vim and Vicut](https://github.com/km-clay/vicut/wiki/Differences-between-Vim-and-Vicut)
+    - [Regex](https://github.com/km-clay/vicut/wiki/Differences-between-Vim-and-Vicut#regex)
