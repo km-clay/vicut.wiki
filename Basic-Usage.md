@@ -73,7 +73,7 @@ This runs the `-c 'e' -m 'w'` pair twice, then repeats the whole group 2 times â
 
 ---
 
-# Conditional Commands
+# ðŸ”€ Conditional Commands
 
 The `-g` flag allows you to scope a sequence of commands to only be executed on lines that match a given pattern. the `--end` flag allows you to end the scope of the `-g` flag. For the purposes of repeating using `-r`, the `-g` flag and all of the commands in its scope count as a single action.
 
