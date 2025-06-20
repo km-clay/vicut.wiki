@@ -104,7 +104,7 @@ vicut --template "{{id}} - {{provider}} @ {{location}} ({{distance}})"
 ```
 ---
 # 🌎 The Global Flag
-The `-g`/`--global` flags offer the ability to implement basic logic into your text processing. The `-g` flag takes a text pattern, and then any number of command flags as arguments. The commands passed as arguments to `-g` are scoped, and only run on lines which match the given pattern.
+The `-g`/`--global` flags offer the ability to implement basic logic into your text processing. The `-g` flag takes a text pattern, and then any number of command flags as arguments. The commands passed as arguments to `-g` are scoped, and only run on lines which match the given pattern. This logic can be inverted with `-v`, which only runs the logic on lines that *don't* match the pattern.
 
 ```bash
 echo -e "Foo\nBar\nBiz" | vicut -g 'Bar' -m 'i<Executed> '
