@@ -102,7 +102,35 @@ vicut --template "{{id}} - {{provider}} @ {{location}} ({{distance}})"
 ```text
 31200 - FiberFast Networks @ Portland, OR, United States (321.23 km)
 ```
+---
+# 🌎 The Global Flag
+The `-g`/`--global` flags offer the ability to implement basic logic into your text processing. The `-g` flag takes a text pattern, and then any number of command flags as arguments. The commands passed as arguments to `-g` are scoped, and only run on lines which match the given pattern.
 
+```bash
+echo -e "Foo\nBar\nBiz" | vicut -g 'Bar' -m 'i<Executed> '
+```
+```text
+Foo
+<Executed> Bar
+Biz
+```
+
+Use `--end` to close the scope of a `-g` block, so you can resume applying commands unconditionally. You can also use `--else` to define a fallback block: commands to run **only if the pattern didn't match** on any lines in the buffer.
+
+```bash
+echo -e "Foo\nBar\nBiz" | vicut \
+    -g 'Bar' \
+        -m 'i<Executed> ' \
+    --else \
+        -g 'Foo' \
+            -m 'i<Found foo instead> '
+        --end
+    --end
+```
+
+`-g` gives you the power to essentially write tiny scripts for text processing.
+
+---
 
 # 🧹 Editing the Input
 
