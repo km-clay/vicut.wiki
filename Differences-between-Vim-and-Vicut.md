@@ -13,7 +13,7 @@ Here is a table outlining some differences in common cases:
 | 1 or more (`+`)          | `a\+`              | `a+`           | 
 | 0 or more (`*`)          | `a\*`              | `a*`           | 
 | Grouping                 | `\(abc\)`          | `(abc)`        | 
-| Alternation              | `foo\|bar`         | `foo|bar`      | 
+| Alternation              | `foo\\\|bar`         | `foo\|bar`      | 
 | Match literal dot        | `\.`               | `\.`           | 
 | Capture group backref    | `\1`               | ❌              |
 | Lookahead                | `foo\@=`           | `foo(?=...)`   | 
