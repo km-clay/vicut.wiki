@@ -26,7 +26,10 @@ Very `sed`-like, but to be expected as Vim's Ex mode and `sed` share the same an
 ```bash
 EQUALPRG=rustfmt vicut -i -m 'gg=G' src/**/*.rs
 ```
-The `=` operator uses the `EQUALPRG` environment variable to select a program to process selected lines with. Selected lines are piped into that program and replaced by the program's output.
+The `=` operator uses the `EQUALPRG` environment variable to select a program to process selected lines with. Selected lines are piped into that program and replaced by the program's output. `=` is commonly used with code formatters, but can be used with any program that reads from stdin and writes to stdout. Some good examples include:
+* Translating text (`trans`)
+* Running custom linters/fixers
+* Converting markup (`pandoc`)
 
 ## Field Extraction Examples
 
