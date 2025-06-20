@@ -1,6 +1,9 @@
 Welcome to the vicut wiki!
 
 Table of contents:
+- [Usage Examples](https://github.com/km-clay/vicut/wiki/Usage-Examples)
+    - [Text Processing Examples](https://github.com/km-clay/vicut/wiki/Usage-Examples#text-processing-examples)
+    - [Field Extraction Examples](https://github.com/km-clay/vicut/wiki/Usage-Examples#field-extraction-examples)
 - [🛠️ Basic Usage](https://github.com/km-clay/vicut/wiki/Basic-Usage)
     - [🪓 Field Extraction](https://github.com/km-clay/vicut/wiki/Basic-Usage#-field-extraction)
     - [🎛 Cursor Movement without Capture](https://github.com/km-clay/vicut/wiki/Basic-Usage#-cursor-movement-without-capture)
@@ -22,8 +25,5 @@ Table of contents:
 - [🪄 Control Sequence Aliases](https://github.com/km-clay/vicut/wiki/Control-Sequence-Aliases)
     - [🔑 Special Key Aliases](https://github.com/km-clay/vicut/wiki/Control-Sequence-Aliases#-special-key-aliases)
     - [🧩 Modifier Keys](https://github.com/km-clay/vicut/wiki/Control-Sequence-Aliases#-modifier-keys)
-- [Usage Examples](https://github.com/km-clay/vicut/wiki/Usage-Examples)
-    - [Text Processing Examples](https://github.com/km-clay/vicut/wiki/Usage-Examples#text-processing-examples)
-    - [Field Extraction Examples](https://github.com/km-clay/vicut/wiki/Usage-Examples#field-extraction-examples)
 - [Differences between Vim and Vicut](https://github.com/km-clay/vicut/wiki/Differences-between-Vim-and-Vicut)
     - [Regex](https://github.com/km-clay/vicut/wiki/Differences-between-Vim-and-Vicut#regex)
