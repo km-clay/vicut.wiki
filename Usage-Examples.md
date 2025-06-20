@@ -22,6 +22,12 @@ vicut -i -m ":%s/old_symbol/new_symbol/g" src/**/*.rs
 ```
 Very `sed`-like, but to be expected as Vim's Ex mode and `sed` share the same ancestor.
 
+### Instantly format all files in codebase
+```bash
+EQUALPRG=rustfmt vicut -i -m 'gg=G' src/**/*.rs
+```
+The `=` operator uses the `EQUALPRG` environment variable to select a program to process selected lines with. Selected lines are piped into that program and replaced by the program's output.
+
 ## Field Extraction Examples
 
 `vicut` can use Vim motions to easily extract structured data from input files or text.
