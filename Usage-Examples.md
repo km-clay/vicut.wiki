@@ -10,11 +10,15 @@ vicut -i -m "Go<esc>:r !date" logs/*.log
 ```
 This will use `G` and `o` to create a new line at the end of the file, and then `:r !date` writes the output of `date` into the buffer. Using the `-i` flag here edits the files directly. `-i` is a destructive action, if you want to back up the files before editing, you can pass `--backup` with `-i`.
 
+---
+
 ### Extract a function definition into a separate file
 ```bash
 vicut -m ":g/fn func_name/normal! v$%:w func.txt" src/**/*.rs
 ```
 This uses Ex mode with `:g` to find a line matching the given pattern, and then executes a normal mode sequence on it. The normal mode sequence given here will select the entire function, and then use the selected lines with `:w` to write the selection to `func.txt`
+
+---
 
 ### Extract *all* function definitions from a specific file
 ```bash
@@ -53,12 +57,15 @@ It finds **each function declaration** and prints the entire function—**header
 
 This combination lets you losslessly extract function definitions, or *any other block-like structure*—braced control flow, loops, match arms, impl blocks—no parsing required.
 
+---
 
 ### Replace all instances of a symbol with a new pattern
 ```bash
 vicut -i -m ":%s/old_symbol/new_symbol/g" src/**/*.rs
 ```
 Very `sed`-like, but to be expected as Vim's Ex mode and `sed` share the same ancestor.
+
+---
 
 ### Instantly format all files in codebase
 ```bash
@@ -68,6 +75,8 @@ The `=` operator uses the `EQUALPRG` environment variable to select a program to
 * Translating text (`trans`)
 * Running custom linters/fixers
 * Converting markup (`pandoc`)
+
+---
 
 ## Field Extraction Examples
 
@@ -124,6 +133,8 @@ Which results in output like this:
 
 This also showcases how visual mode can be used with `-c`, if the internal editor is in visual mode at the end of a `-c` command, it will return the selected range as a field rather than the span of the cursor's movement.
 
+---
+
 ### Formatting Field Output
 
 Let's say we wanted to extract the previous data into something more structured. Instead of using `--delimiter ' --- '`, we could instead use `--json` or `--template` to format the output.
@@ -173,6 +184,8 @@ Id: 29834, Provider: Skyline Internet, Location: Denver, CO, United States, Dist
 ```
 
 We use `--linewise` mode for this because the formatting of each line is uniform, so each line can be reasonably treated as a separate input and emitted as a separate record in the output. This prevents unnecessary repetition of commands, and allows one to operate on formatted files/inputs of arbitrary length.
+
+---
 
 #### Naming Fields
 
