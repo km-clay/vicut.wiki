@@ -123,8 +123,8 @@ echo -e "Foo\nBar\nBiz" | vicut \
         -m 'i<Executed> ' \
     --else \
         -g 'Foo' \
-            -m 'i<Found foo instead> '
-        --end
+            -m 'i<Found foo instead> ' \
+        --end \
     --end
 ```
 
