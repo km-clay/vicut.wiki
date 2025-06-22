@@ -16,6 +16,44 @@ vicut -m ":g/fn func_name/normal! v$%:w func.txt" src/**/*.rs
 ```
 This uses Ex mode with `:g` to find a line matching the given pattern, and then executes a normal mode sequence on it. The normal mode sequence given here will select the entire function, and then use the selected lines with `:w` to write the selection to `func.txt`
 
+### Extract *all* function definitions from a specific file
+```bash
+vicut \
+    -g "\bfn\b.*\{\s*$"
+        -c "V$%" \
+        -n \
+    --end \
+    -g "\bfn\b.*\(\s*$" \
+        -c "V$%$%" \
+        -n \
+    --end main.rs
+```
+This example looks for two different styles of function headers in Rust.
+```rust
+fn function(arg1: String, arg2: bool) {
+    // body...
+}
+```
+```rust
+fn function(
+    arg1: String,
+    arg2: bool
+) {
+    // body...
+}
+```
+It finds **each function declaration** and prints the entire function—**header and body**—to stdout.
+
+* The `-g` flags isolate function declarations using regex patterns.
+* The `-c 'V$%'` and `-c 'V$%$%'` commands **select the full function body** using Vim motions:
+
+  * `V` enters linewise visual mode
+  * `$` moves to the end of the line
+  * `%` jumps to the matching closing brace or paren
+
+This combination lets you losslessly extract function definitions, or *any other block-like structure*—braced control flow, loops, match arms, impl blocks—no parsing required.
+
+
 ### Replace all instances of a symbol with a new pattern
 ```bash
 vicut -i -m ":%s/old_symbol/new_symbol/g" src/**/*.rs
