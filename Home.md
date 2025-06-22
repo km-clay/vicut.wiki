@@ -17,6 +17,7 @@ Table of contents:
 - [🚀 Advanced Usage](https://github.com/km-clay/vicut/wiki/Advanced-Usage)
     - [🌀 Nested Repeats](https://github.com/km-clay/vicut/wiki/Advanced-Usage#-nested-repeats)
     - [🏷️ Naming Fields](https://github.com/km-clay/vicut/wiki/Advanced-Usage#%EF%B8%8F-naming-fields)
+    - [🌎 The Global Flag](https://github.com/km-clay/vicut/wiki/Advanced-Usage#-the-global-flag)
     - [🧹 Editing the Input](https://github.com/km-clay/vicut/wiki/Advanced-Usage#-editing-the-input)
     - [🎛️ Switching Modes](https://github.com/km-clay/vicut/wiki/Advanced-Usage#%EF%B8%8F-switching-modes)
         - [✍️ Insert Mode](https://github.com/km-clay/vicut/wiki/Advanced-Usage#%EF%B8%8F-insert-mode)
