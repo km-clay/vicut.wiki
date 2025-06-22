@@ -44,7 +44,7 @@ fn function(
 ```
 It finds **each function declaration** and prints the entire function—**header and body**—to stdout.
 
-* The `-g` flags isolate function declarations using regex patterns.
+* The `-g` flags isolate function declarations using regex patterns, and scope the following commands to just those lines that match.
 * The `-c 'V$%'` and `-c 'V$%$%'` commands **select the full function body** using Vim motions:
 
   * `V` enters linewise visual mode
